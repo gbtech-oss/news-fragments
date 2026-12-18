@@ -1,4 +1,21 @@
 
+[//]: # (s-4.5.3)
+
+# [4.5.3] - (2026-12-18)
+
+[//]: # (e-4.5.3)
+
+
+[//]: # (s-4.5.3)
+
+# [4.5.3] - (2026-12-18)
+
+## Bugfixes
+* Fix npm release workflow version outputs, validate release tags against the package version, and generate release notes before publishing.
+
+[//]: # (e-4.5.3)
+
+
 [//]: # (s-4.5.2)
 
 # [4.5.2] - (2026-12-18)
