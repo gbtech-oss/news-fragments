@@ -30,6 +30,28 @@ test("should return a list of fragment files based on fragment type", async () =
   ]);
 });
 
+test("should match the whole fragment type only", async () => {
+  const vol = Volume.fromJSON({
+    "fragments/add-docs.feature": "feature with doc in its name",
+    "fragments/1.breaking": "breaking change",
+    "fragments/2.break": "line break",
+    "fragments/3.feature.md": "feature in a markdown file",
+  });
+  patchFs(vol);
+
+  expect(getFragmentsFilesByFragmentType("fragments", "doc")).toEqual([]);
+  expect(getFragmentsFilesByFragmentType("fragments", "break")).toEqual([
+    "fragments/2.break",
+  ]);
+  expect(getFragmentsFilesByFragmentType("fragments", "breaking")).toEqual([
+    "fragments/1.breaking",
+  ]);
+  expect(getFragmentsFilesByFragmentType("fragments", "feature")).toEqual([
+    "fragments/3.feature.md",
+    "fragments/add-docs.feature",
+  ]);
+});
+
 test("should return an empty list when no fragments found", async () => {
   const misc = getFragmentsFilesByFragmentType("fragments", "misc");
 
