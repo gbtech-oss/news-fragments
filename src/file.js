@@ -9,9 +9,10 @@ export const getFragmentsFilesByFragmentType = function (
 ) {
   const dir = fs.readdirSync(fragmentsFolder);
 
-  const files = dir.filter((elm) =>
-    elm.match(new RegExp(`.*\.(${fragmentType})`, "ig")),
-  );
+  // The type has to be a whole part of the name: `add-docs.feature` is no `doc`
+  const type = fragmentType.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const typeRegex = new RegExp(`\\.${type}(\\.|$)`, "i");
+  const files = dir.filter((elm) => typeRegex.test(elm));
 
   return files.map((file) => {
     return path.join(fragmentsFolder, file);
